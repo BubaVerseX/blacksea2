@@ -125,6 +125,12 @@ export function useLang(): [Lang, (l: Lang) => void] {
     if (stored === "en" || stored === "ka") setLangState(stored);
   }, []);
 
+  // Keep <html lang> in sync so screen readers, fonts and translators
+  // follow the visible language, not the server-rendered default.
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
   const setLang = (l: Lang) => {
     setLangState(l);
     if (typeof window !== "undefined") window.localStorage.setItem(LANG_STORAGE_KEY, l);
@@ -264,21 +270,26 @@ export function GhostButton({ children, className = "", ...props }: React.Compon
 }
 
 export function LangSwitcher({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
+  const option = (value: Lang, label: string, title: string) => (
+    <button
+      type="button"
+      onClick={() => setLang(value)}
+      aria-pressed={lang === value}
+      title={title}
+      lang={value}
+      className={`cursor-pointer rounded border px-1.5 py-0.5 transition-colors duration-200 hover:text-white ${
+        lang === value ? "border-white/20 text-white" : "border-transparent"
+      }`}
+    >
+      {label}
+    </button>
+  );
+
   return (
-    <div className="flex gap-1.5 text-[12px] text-white/60">
-      <span
-        onClick={() => setLang("en")}
-        className={`cursor-pointer rounded px-1.5 py-0.5 ${lang === "en" ? "border border-white/20 text-white" : ""}`}
-      >
-        EN
-      </span>
-      <span>|</span>
-      <span
-        onClick={() => setLang("ka")}
-        className={`cursor-pointer rounded px-1.5 py-0.5 ${lang === "ka" ? "border border-white/20 text-white" : ""}`}
-      >
-        KA
-      </span>
+    <div role="group" aria-label="Language / ენა" className="flex items-center gap-1.5 text-[12px] text-white/60">
+      {option("en", "EN", "English")}
+      <span aria-hidden="true">|</span>
+      {option("ka", "KA", "ქართული")}
     </div>
   );
 }

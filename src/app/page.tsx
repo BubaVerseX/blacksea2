@@ -155,6 +155,51 @@ export default function Page() {
 
       <PricingPreview lang={lang} />
 
+      {/* CONTACT — same address / phone / hours data the location pages use */}
+      <section id="contact" className="px-8 py-20">
+        <div className="mx-auto max-w-6xl">
+          <div data-reveal className="mb-4 text-[12px] uppercase tracking-[3px]" style={{ color: "var(--accent)", textShadow: "0 0 10px currentColor" }}>
+            {t(ui.hoursContactEyebrow, lang)}
+          </div>
+          <h2 data-reveal className="max-w-2xl text-[28px] md:text-[42px]" style={{ fontFamily: "var(--font-head)" }}>
+            {t(ui.contactUs, lang)}
+          </h2>
+          <div data-reveal className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+            {locationOrder.map((id) => {
+              const l = locations[id];
+              return (
+                <div key={id} data-theme={id} className="glass-panel rounded-md p-7 text-[14px] text-white/60">
+                  <Link href={`/${locationSlugs[id]}`} className="mb-4 block text-[20px] text-white hover:text-[var(--accent)]" style={{ fontFamily: "var(--font-head)" }}>
+                    {l.brandName}
+                  </Link>
+                  <div className="mb-3">
+                    <b className="mb-1 block font-medium text-white">{t(ui.addressLabel, lang)}</b>
+                    {t(l.address, lang)}
+                  </div>
+                  <div className="mb-3">
+                    <b className="mb-1 block font-medium text-white">{t(ui.phoneLabel, lang)}</b>
+                    {l.phones.length
+                      ? l.phones.map((ph, i) => (
+                          <span key={ph}>
+                            {i > 0 && " / "}
+                            <a href={`tel:${ph.replace(/\s/g, "")}`} className="whitespace-nowrap hover:text-[var(--accent)]">
+                              {ph}
+                            </a>
+                          </span>
+                        ))
+                      : t(ui.phoneTbc, lang)}
+                  </div>
+                  <div>
+                    <b className="mb-1 block font-medium text-white">{t(ui.hoursLabel, lang)}</b>
+                    {t(l.hoursShort, lang)}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       <SiteFooter lang={lang} />
     </div>
   );

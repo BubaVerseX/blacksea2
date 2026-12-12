@@ -150,7 +150,7 @@ export const locations: Record<LocationId, LocationContent> = {
     },
     services: [
       { category: "pool", title: { en: "25m Pool", ka: "25 მ აუზი" }, desc: { en: "25m × 12m, 2m deep — the main pool for structured lane swimming and technique work.", ka: "25 მ × 12 მ, სიღრმე 2 მ — მთავარი აუზი სტრუქტურირებული ცურვისა და ტექნიკის ვარჯიშისთვის." } },
-      { category: "pool", title: { en: "12.5m Pool", ka: "12.5 მ აუზი" }, desc: { en: "12m × 6m, 1.5m deep — a calmer water space for lighter sessions, kids and technical drills.", ka: "12 მ × 6 მ, სიღრმე 1.5 მ — მშვიდი წყლის სივრცე მსუბუქი ვარჯიშების, ბავშვებისა და ტექნიკური სავარჯიშოებისთვის." } },
+      { category: "pool", title: { en: "12.5m Pool", ka: "12.5 მ აუზი" }, desc: { en: "12.5m × 6m, 1.5m deep — a calmer water space for lighter sessions, kids and technical drills.", ka: "12.5 მ × 6 მ, სიღრმე 1.5 მ — მშვიდი წყლის სივრცე მსუბუქი ვარჯიშების, ბავშვებისა და ტექნიკური სავარჯიშოებისთვის." } },
       { category: "gym", title: { en: "Fitness Floor", ka: "სავარჯიშო დარბაზი" }, desc: { en: "Modern equipment for strength, endurance and daily conditioning.", ka: "თანამედროვე აღჭურვილობა ძალის, გამძლეობისა და ყოველდღიური ფორმისთვის." } },
       { category: "gym", title: { en: "CrossFit", ka: "CrossFit" }, desc: { en: "Functional training programmed around strength and pace.", ka: "ფუნქციური ვარჯიში, აგებული ძალასა და ტემპზე." } },
       { category: "pool", title: { en: "Aqua Aerobics", ka: "Aqua Aerobics" }, desc: { en: "Low-impact, high-energy group training in the water.", ka: "დაბალი დატვირთვის, მაღალი ენერგიის ჯგუფური ვარჯიში წყალში." } },
@@ -260,7 +260,7 @@ export const locations: Record<LocationId, LocationContent> = {
         ],
       },
     ],
-    visitorNote: { en: "Visitor card: 5 GEL", ka: "ვიზიტორის ბარათი: 5 ლარი" },
+    visitorNote: { en: "Visitor card: 5 ₾", ka: "ვიზიტორის ბარათი: 5 ₾" },
     notes: [
       { en: "The ice rink shares the building with the pool and gym — same address, entrance 2.", ka: "სრიალის ბანი იმავე შენობაშია, სადაც აუზი და დარბაზი — იგივე მისამართი, შესასვლელი 2." },
       { en: "Ice lesson duration: 45 minutes.", ka: "სრიალის გაკვეთილის ხანგრძლივობა 45 წუთი." },
@@ -307,7 +307,7 @@ export const locations: Record<LocationId, LocationContent> = {
       ka: "Black Sea-ს მთავარი კომპლექსის მეზობლად, ეს ლოკაცია სპეციალურად ბავშვთა ცურვისა და ფიტნეს პროგრამებზეა ორიენტირებული — ჯგუფური და პერსონალური გაკვეთილები ბავშვებისთვის.",
     },
     services: [
-      { category: "pool", title: { en: "Kids Swim Lessons", ka: "ცურვის გაკვეთილები ბავშვებისთვის" }, desc: { en: "Contact us for details.", ka: "დეტალებისთვის დაგვიკავშირდით." } },
+      { category: "pool", title: { en: "Kids Swim Lessons", ka: "ცურვის გაკვეთილები ბავშვებისთვის" }, desc: { en: "Group and personal swim lessons for children from age 5. 45 minutes per lesson.", ka: "ჯგუფური და პერსონალური ცურვის გაკვეთილები ბავშვებისთვის 5 წლის ასაკიდან. გაკვეთილის ხანგრძლივობა 45 წუთი." } },
       { category: "gym", title: { en: "Kids Fitness", ka: "ფიტნესი ბავშვებისთვის" }, desc: { en: "Contact us for details.", ka: "დეტალებისთვის დაგვიკავშირდით." } },
       { category: "pool", title: { en: "Medium Pool", ka: "საშუალო აუზი" }, desc: { en: "15m × 6m, 1.35m deep — ideal for guided lessons and lighter sessions.", ka: "15 მ × 6 მ, სიღრმე 1.35 მ — შესაფერისი გაკვეთილებისა და მსუბუქი ვარჯიშისთვის." } },
       { category: "pool", title: { en: "Large Pool", ka: "დიდი აუზი" }, desc: { en: "22m × 6m, 1.80m deep — for more advanced swim practice.", ka: "22 მ × 6 მ, სიღრმე 1.80 მ — უფრო მოწინავე ცურვის ვარჯიშისთვის." } },
@@ -316,7 +316,7 @@ export const locations: Record<LocationId, LocationContent> = {
       {
         category: { en: "Group lessons — Learn to swim (ages 5+)", ka: "ჯგუფური გაკვეთილები — ცურვის სწავლება (5 წლიდან)" },
         rows: [
-          { tier: { en: "Single lesson", ka: "ერთი გაკვეთილი" }, price: "20 ₾" },
+          { tier: { en: "Trial lesson", ka: "სატესტო გაკვეთილი" }, price: "20 ₾" },
           { tier: { en: "12 lessons", ka: "12 გაკვეთილი" }, price: "120 ₾" },
           { tier: { en: "8 lessons (weekends)", ka: "8 გაკვეთილი (შაბათი-კვირა)" }, price: "100 ₾" },
         ],
@@ -334,7 +334,7 @@ export const locations: Record<LocationId, LocationContent> = {
         rows: [{ tier: { en: "1 lesson", ka: "1 გაკვეთილი" }, price: "40 ₾" }],
       },
     ],
-    visitorNote: { en: "Visitor card: 5 GEL", ka: "ვიზიტორის ბარათი: 5 ლარი" },
+    visitorNote: { en: "Visitor card: 5 ₾", ka: "ვიზიტორის ბარათი: 5 ₾" },
     notes: [
       { en: "Lesson duration: 45 minutes.", ka: "გაკვეთილის ხანგრძლივობა 45 წუთი." },
       { en: "Subscription valid for 28 days.", ka: "აბონემენტის ვადა 28 დღე." },
@@ -342,7 +342,7 @@ export const locations: Record<LocationId, LocationContent> = {
     ],
     gallery: [
       { image: "/black-sea-kids/lane-chairs.jpg", label: { en: "Training Lanes", ka: "სავარჯიშო ბილიკები" } },
-      { image: "/black-sea-kids/pool-wide.jpg", label: { en: "Kids Swimming Pool", ka: "საბავშვო საცურაო აუზი" } },
+      { image: "/black-sea-kids/pool-wide.jpg", label: { en: "Starting Blocks", ka: "სასტარტო ტუმბოები" } },
       { image: "/black-sea-kids/pool-entry.jpg", label: { en: "Pool Entry", ka: "აუზში შესასვლელი" } },
       { image: "/black-sea-kids/lockers.jpg", label: { en: "Locker Room", ka: "გასახდელი" } },
     ],
@@ -357,15 +357,15 @@ export const locations: Record<LocationId, LocationContent> = {
     homePhotos: ["/zestafoni/gallery-1.jpg", "/zestafoni/gallery-2.jpg", "/zestafoni/hero.jpg"],
     gateTag: { en: "Pool · Gym · Hotel", ka: "აუზი · დარბაზი · სასტუმრო" },
     gateBlurb: {
-      en: "Three pools, a fitness floor, and an on-site hotel for longer stays.",
-      ka: "სამი აუზი, სავარჯიშო დარბაზი და ადგილზე სასტუმრო — ხანგრძლივი ვიზიტებისთვის.",
+      en: "Four pools, a fitness floor, and an on-site hotel for longer stays.",
+      ka: "ოთხი აუზი, სავარჯიშო დარბაზი და ადგილზე სასტუმრო — ხანგრძლივი ვიზიტებისთვის.",
     },
     areaLabel: { en: "Zestafoni", ka: "ზესტაფონი" },
     hoursShort: { en: "Daily 09:00–21:00", ka: "ყოველდღე 09:00–21:00" },
     address: { en: "Aghmashenebeli St 37, Zestafoni, Georgia", ka: "აღმაშენებლის 37, ზესტაფონი, საქართველო" },
     phones: ["+995 596 20 40 90", "032 2 560276"],
     hoursDetailed: [{ day: { en: "Every day", ka: "ყოველდღე" }, time: "09:00 – 21:00" }],
-    introHeading: { en: "Three pools, a gym, and a hotel.", ka: "სამი აუზი, დარბაზი და სასტუმრო." },
+    introHeading: { en: "Four pools, a gym, and a hotel.", ka: "ოთხი აუზი, დარბაზი და სასტუმრო." },
     introLede: {
       en: "The Zestafoni complex goes beyond a day visit — alongside the sport facilities, an on-site hotel under the same ownership makes it a place to stay, not just train. A newly renovated environment and modern equipment make training here more comfortable and effective than ever.",
       ka: "ზესტაფონის კომპლექსი ერთდღიან ვიზიტს სცდება — სპორტულ ინფრასტრუქტურასთან ერთად, იმავე მფლობელობის სასტუმრო მას დასასვენებელ ადგილადაც აქცევს, არა მხოლოდ სავარჯიშოდ. განახლებული გარემო და თანამედროვე აღჭურვილობა ვარჯიშს კიდევ უფრო კომფორტულს და ეფექტურს ხდის.",
@@ -377,7 +377,7 @@ export const locations: Record<LocationId, LocationContent> = {
       { category: "gym", title: { en: "Fitness Floor", ka: "სავარჯიშო დარბაზი" }, desc: { en: "Equipment for strength and everyday conditioning.", ka: "აღჭურვილობა ძალისა და ყოველდღიური ფორმისთვის." } },
       { category: "pool", title: { en: "Kids Swim Lessons", ka: "ცურვის გაკვეთილები ბავშვებისთვის" }, desc: { en: "Guided lessons for children from age 5.", ka: "გაკვეთილები ბავშვებისთვის 5 წლის ასაკიდან." } },
       { category: "pool", title: { en: "Open-Air Pool", ka: "ღია აუზი" }, desc: { en: "An outdoor pool for warm-weather swimming.", ka: "ღია აუზი თბილი სეზონის ცურვისთვის." } },
-      { category: "pool", title: { en: "Aqua Aerobics", ka: "აქუა აეორობიკა" }, desc: { en: "Low-impact, high-energy group training in the water.", ka: "დაბალი დატვირთვის, მაღალი ენერგიის ჯგუფური ვარჯიში წყალში." } },
+      { category: "pool", title: { en: "Aqua Aerobics", ka: "აკვა აერობიკა" }, desc: { en: "Low-impact, high-energy group training in the water.", ka: "დაბალი დატვირთვის, მაღალი ენერგიის ჯგუფური ვარჯიში წყალში." } },
       { category: "gym", title: { en: "Boxing", ka: "კრივი" }, desc: { en: "Boxing training sessions on the fitness floor.", ka: "კრივის ვარჯიშები სავარჯიშო დარბაზში." } },
     ],
     hotel: {
@@ -439,16 +439,16 @@ export const locations: Record<LocationId, LocationContent> = {
         ],
       },
     ],
-    visitorNote: { en: "Visitor card: 5 GEL", ka: "ვიზიტორის ბარათი: 5 ლარი" },
+    visitorNote: { en: "Visitor card: 5 ₾", ka: "ვიზიტორის ბარათი: 5 ₾" },
     rulesLabel: { en: "Fitness rules", ka: "ფიტნეს წესები" },
     rules: [
       {
-        en: "Membership cards are non-transferable to another person. 1st violation: 30 GEL fine. 2nd violation: account blacklisted.",
-        ka: "საწევრო ბარათის სხვა პირზე გადაცემა დაუშვებელია. 1-ლი დარღვევა: ჯარიმა 30 ლარი. მე-2 დარღვევა: ანგარიშის დაბლოკვა.",
+        en: "Membership cards are non-transferable to another person. 1st violation: 30 ₾ fine. 2nd violation: account blacklisted.",
+        ka: "საწევრო ბარათის სხვა პირზე გადაცემა დაუშვებელია. 1-ლი დარღვევა: ჯარიმა 30 ₾. მე-2 დარღვევა: ანგარიშის დაბლოკვა.",
       },
       {
-        en: "Using activities or facilities outside your package is not permitted. 1st violation: 30 GEL fine. 2nd violation: account blacklisted.",
-        ka: "თქვენი პაკეტის ფარგლებს გარეთ აქტივობების ან ინფრასტრუქტურის გამოყენება დაუშვებელია. 1-ლი დარღვევა: ჯარიმა 30 ლარი. მე-2 დარღვევა: ანგარიშის დაბლოკვა.",
+        en: "Using activities or facilities outside your package is not permitted. 1st violation: 30 ₾ fine. 2nd violation: account blacklisted.",
+        ka: "თქვენი პაკეტის ფარგლებს გარეთ აქტივობების ან ინფრასტრუქტურის გამოყენება დაუშვებელია. 1-ლი დარღვევა: ჯარიმა 30 ₾. მე-2 დარღვევა: ანგარიშის დაბლოკვა.",
       },
       {
         en: "Indoor / changing shoes are required. 1st violation: warning. 2nd violation: entry refused.",
