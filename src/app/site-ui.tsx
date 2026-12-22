@@ -117,6 +117,18 @@ export function AmenityBadges({ loc, lang }: { loc: LocationContent; lang: Lang 
 
 const LANG_STORAGE_KEY = "blacksea-lang";
 
+/** Georgian page title (as set in each layout) → English title for the tab. */
+const EN_TITLES: Record<string, string> = {
+  "Black Sea Complex — აუზები, ფიტნესი და სპორტი თბილისსა და ზესტაფონში":
+    "Black Sea Complex — pools, fitness and sport in Tbilisi and Zestafoni",
+  "Black Sea ზესტაფონი — აუზები, სავარჯიშო დარბაზი და სასტუმრო":
+    "Black Sea Zestafoni — pools, gym and hotel",
+  "Black Sea Kids — ცურვის გაკვეთილები ბავშვებისთვის, გლდანი":
+    "Black Sea Kids — swimming lessons for kids, Gldani",
+  "Black Sea, გლდანი — აუზები, სავარჯიშო დარბაზი და სრიალის ბანი":
+    "Black Sea, Gldani — pools, gym and ice rink",
+};
+
 export function useLang(): [Lang, (l: Lang) => void] {
   const [lang, setLangState] = useState<Lang>("ka");
 
@@ -129,6 +141,9 @@ export function useLang(): [Lang, (l: Lang) => void] {
   // follow the visible language, not the server-rendered default.
   useEffect(() => {
     document.documentElement.lang = lang;
+    // The server renders Georgian page titles; show the English one in the tab.
+    const ka = Object.keys(EN_TITLES).find((k) => document.title === k || document.title === EN_TITLES[k]);
+    if (ka) document.title = lang === "en" ? EN_TITLES[ka] : ka;
   }, [lang]);
 
   const setLang = (l: Lang) => {
