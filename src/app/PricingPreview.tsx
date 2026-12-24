@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useState } from "react";
 import { type Lang, type LocationId, locationOrder, locationSlugs, locations, ui } from "./content";
 import { CardShine, PrimaryButton, t } from "./site-ui";
@@ -11,6 +11,7 @@ import { CardShine, PrimaryButton, t } from "./site-ui";
  *  a visitor gets once they actually click through. */
 export default function PricingPreview({ lang }: { lang: Lang }) {
   const [active, setActive] = useState<LocationId>(locationOrder[0]);
+  const reduce = useReducedMotion();
   const loc = locations[active];
   const group = loc.pricingGroups?.[0];
 
@@ -32,13 +33,20 @@ export default function PricingPreview({ lang }: { lang: Lang }) {
               type="button"
               onClick={() => setActive(id)}
               data-theme={id}
-              className={`cursor-pointer rounded-full border px-4 py-2 text-[13px] transition-all duration-300 ${
-                active === id
-                  ? "border-[var(--accent)] bg-[rgba(var(--accent-rgb),0.12)] text-white"
-                  : "border-white/15 text-white/60 hover:text-white/90"
+              className={`relative cursor-pointer rounded-full border border-white/15 px-4 py-2 text-[13px] transition-colors duration-300 ${
+                active === id ? "text-white" : "text-white/60 hover:text-white/90"
               }`}
             >
-              {t(locations[id].shortName, lang)}
+              {/* one lit pill flows to the chosen place and takes on its colour */}
+              {active === id && (
+                <motion.span
+                  aria-hidden
+                  layoutId="price-tab"
+                  className="absolute -inset-px rounded-full border border-[var(--accent)] bg-[rgba(var(--accent-rgb),0.12)] shadow-[0_0_18px_rgba(var(--accent-rgb),0.22)]"
+                  transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 34 }}
+                />
+              )}
+              <span className="relative">{t(locations[id].shortName, lang)}</span>
             </button>
           ))}
         </div>

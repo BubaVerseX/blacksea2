@@ -628,6 +628,39 @@ body::after {
   }
 }
 
+/* Photo viewer: the page dims and the photo grows out of the place that was tapped.
+   .viewer-photo covers the screen (so transform-origin can be a screen point) but lets clicks through. */
+.viewer {
+  animation: viewer-dim 260ms ease both;
+}
+
+.viewer-photo {
+  align-items: center;
+  animation: viewer-grow 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  pointer-events: none;
+  position: absolute;
+}
+
+.viewer-photo > img {
+  pointer-events: auto;
+}
+
+@keyframes viewer-dim {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes viewer-grow {
+  from {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

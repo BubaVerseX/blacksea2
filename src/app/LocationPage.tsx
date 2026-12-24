@@ -13,6 +13,12 @@ export default function LocationPage({ id, lang }: { id: LocationId; lang: Lang 
   const tilt = useTilt(5);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [priceListOpen, setPriceListOpen] = useState(false);
+  // where the tapped photo sits on the screen: the viewer grows out of that point
+  const [origin, setOrigin] = useState("50% 50%");
+  const growFrom = (e: React.MouseEvent<HTMLElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    setOrigin(`${Math.round(r.left + r.width / 2)}px ${Math.round(r.top + r.height / 2)}px`);
+  };
 
   useEffect(() => {
     if (lightboxIndex === null) return;
@@ -91,7 +97,7 @@ export default function LocationPage({ id, lang }: { id: LocationId; lang: Lang 
               {loc.gallery.map((g, i) => (
                 <div
                   key={i}
-                  onClick={g.image ? () => setLightboxIndex(i) : undefined}
+                  onClick={g.image ? (e) => { growFrom(e); setLightboxIndex(i); } : undefined}
                   className={`gallery-card relative overflow-hidden rounded ${i === 0 ? "col-span-2 row-span-2" : "col-span-1"} ${g.image ? "cursor-pointer" : ""}`}
                 >
                   {g.image ? (
@@ -189,7 +195,7 @@ export default function LocationPage({ id, lang }: { id: LocationId; lang: Lang 
                 {loc.priceListImage && (
                   <button
                     type="button"
-                    onClick={() => setPriceListOpen(true)}
+                    onClick={(e) => { growFrom(e); setPriceListOpen(true); }}
                     className="glass-panel group relative overflow-hidden rounded-md"
                   >
                     <img src={loc.priceListImage} alt={`${loc.brandName} price list`} className="w-full transition-transform duration-500 group-hover:scale-105" />
@@ -249,9 +255,11 @@ export default function LocationPage({ id, lang }: { id: LocationId; lang: Lang 
                 </div>
               </div>
               {loc.priceListImage && priceListOpen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-6" onClick={() => setPriceListOpen(false)}>
-                  <button className="absolute right-6 top-6 text-[28px] text-white/70 hover:text-white" onClick={() => setPriceListOpen(false)} aria-label="Close">×</button>
-                  <img src={loc.priceListImage} alt={`${loc.brandName} price list`} className="max-h-[90vh] max-w-[92vw] rounded-md object-contain" onClick={(e) => e.stopPropagation()} />
+                <div className="viewer fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-6" onClick={() => setPriceListOpen(false)}>
+                  <button className="absolute right-6 top-6 z-10 text-[28px] text-white/70 hover:text-white" onClick={() => setPriceListOpen(false)} aria-label="Close">×</button>
+                  <div className="viewer-photo" style={{ transformOrigin: origin }}>
+                    <img src={loc.priceListImage} alt={`${loc.brandName} price list`} className="max-h-[90vh] max-w-[92vw] rounded-md object-contain" onClick={(e) => e.stopPropagation()} />
+                  </div>
                 </div>
               )}
             </>
@@ -376,7 +384,7 @@ export default function LocationPage({ id, lang }: { id: LocationId; lang: Lang 
       </section>
 
       {lightboxIndex !== null && loc.gallery[lightboxIndex]?.image && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-6" onClick={() => setLightboxIndex(null)}>
+        <div className="viewer fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-6" onClick={() => setLightboxIndex(null)}>
           <button className="absolute right-3 top-5 z-10 px-3 py-1 text-[28px] text-white/70 hover:text-white" onClick={() => setLightboxIndex(null)} aria-label="Close">×</button>
           {lightboxIndex > 0 && (
             <button className="absolute left-0 z-10 px-4 py-3 text-[36px] text-white/60 drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)] hover:text-white" onClick={(e) => { e.stopPropagation(); setLightboxIndex((i) => (i !== null ? i - 1 : i)); }} aria-label="Previous">‹</button>
@@ -384,7 +392,9 @@ export default function LocationPage({ id, lang }: { id: LocationId; lang: Lang 
           {lightboxIndex < loc.gallery.length - 1 && (
             <button className="absolute right-0 z-10 px-4 py-3 text-[36px] text-white/60 drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)] hover:text-white" onClick={(e) => { e.stopPropagation(); setLightboxIndex((i) => (i !== null ? i + 1 : i)); }} aria-label="Next">›</button>
           )}
-          <img src={loc.gallery[lightboxIndex].image} alt={t(loc.gallery[lightboxIndex].label, lang)} className="max-h-[85vh] max-w-[90vw] rounded-md object-contain" onClick={(e) => e.stopPropagation()} />
+          <div className="viewer-photo" style={{ transformOrigin: origin }}>
+            <img src={loc.gallery[lightboxIndex].image} alt={t(loc.gallery[lightboxIndex].label, lang)} className="max-h-[85vh] max-w-[90vw] rounded-md object-contain" onClick={(e) => e.stopPropagation()} />
+          </div>
           <div className="absolute bottom-8 text-[13px] uppercase tracking-[1.5px] text-white/70">{t(loc.gallery[lightboxIndex].label, lang)}</div>
         </div>
       )}
